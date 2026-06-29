@@ -10,3 +10,10 @@ class UtenteResponse(BaseModel):
     nome:str
     età:int
     messaggio:str
+
+class ChatRequest(BaseModel):
+    domanda:str
+
+class ChatResponse(BaseModel):
+    domanda:str
+    risposta:str  
