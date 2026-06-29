@@ -47,9 +47,9 @@ def test_delete_utente(client):
     post = client.post("/utenti", json=payload)
     utente_id = post.json()["id"]
 
-    response = client.delete(f"/cancella/{utente_id}")
+    response = client.delete(f"/utenti/{utente_id}")
     assert response.status_code == 200
 
 def test_delete_utente_non_trovato(client):
-    response = client.delete("/cancella/9999")
+    response = client.delete("/utenti/9999")
     assert response.status_code == 404
