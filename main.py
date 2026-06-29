@@ -27,3 +27,10 @@ def get_utente(id:int):
         raise HTTPException(status_code=404, detail="Utente non trovato!")
     u = utenti_db[id]
     return UtenteResponse(id=id,nome=u["nome"], messaggio="OK!")
+
+@app.delete("/cancella/{id}")
+def delete_utente(id:int):
+    if id not in utenti_db:
+        raise HTTPException(status_code=404,detail="Utente non trovato!")
+    u=utenti_db.pop(id)
+    return "Utente eliminato correttamente!"
